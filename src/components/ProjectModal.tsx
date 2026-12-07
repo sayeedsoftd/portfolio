@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Project } from '../data';
+import { PORTFOLIO_DATA, Project } from '../data';
 import MagneticButton from './MagneticButton';
 import { soundManager } from '../utils/sound';
 import { 
   X, ExternalLink, Github, CheckCircle2, 
-  Layers, Sparkles, Terminal, Calendar, Tag 
+  Globe, Image as ImageIcon, Sparkles 
 } from 'lucide-react';
 
 interface ProjectModalProps {
@@ -14,6 +14,13 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const hasLiveDemo = Boolean(project?.liveUrl && !project.liveUrl.includes('github.com'));
+  const [viewMode, setViewMode] = useState<'live' | 'image'>(hasLiveDemo ? 'live' : 'image');
+
+  useEffect(() => {
+    setViewMode(project?.liveUrl && !project.liveUrl.includes('github.com') ? 'live' : 'image');
+  }, [project]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -29,6 +36,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const fallbackImage = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80";
+  const githubHref = project.githubUrl || PORTFOLIO_DATA.personal.socialLinks[1].url;
 
   return (
     <AnimatePresence>
@@ -54,45 +64,142 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           className="relative z-10 max-w-4xl w-full bg-[#09091E] border border-white/15 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col"
         >
           {/* Top Header Bar */}
-          <div className="p-3.5 sm:p-5 border-b border-white/10 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-20">
+          <div className="p-3.5 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2 bg-black/40 backdrop-blur-md sticky top-0 z-20">
             <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
               <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0" />
               <span className="font-mono text-[11px] sm:text-xs text-purple-400 uppercase tracking-widest truncate">
                 // PROJECT ARCHITECTURE BLUEPRINT
               </span>
             </div>
-            <button
-              onClick={() => {
-                soundManager.playClick();
-                onClose();
-              }}
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 text-slate-300 hover:text-white hover:bg-white/20 transition-colors flex items-center justify-center border border-white/10 shrink-0 ml-2"
-              aria-label="Close modal"
-            >
-              <X size={17} />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => soundManager.playClick()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-mono text-[11px] font-semibold shadow-glow-cyan hover:opacity-90 transition-opacity"
+                >
+                  <ExternalLink size={13} />
+                  <span className="hidden xs:inline">Open Live Site</span>
+                  <span className="xs:hidden">Live</span>
+                </a>
+              )}
+              <button
+                onClick={() => {
+                  soundManager.playClick();
+                  onClose();
+                }}
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 text-slate-300 hover:text-white hover:bg-white/20 transition-colors flex items-center justify-center border border-white/10 shrink-0"
+                aria-label="Close modal"
+              >
+                <X size={17} />
+              </button>
+            </div>
           </div>
 
           {/* Scrollable Modal Content */}
           <div className="overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 no-scrollbar">
             
-            {/* Main Featured Image */}
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 aspect-video max-h-[380px] w-full">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#09091E] via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-full bg-purple-600/60 backdrop-blur-md text-white font-mono text-xs border border-white/20">
-                  {project.category}
-                </span>
-                <span className="font-mono text-xs text-cyan-300 bg-black/60 px-3 py-1 rounded-full backdrop-blur-md border border-white/10">
-                  PRODUCTION SYSTEM
-                </span>
+            {/* View Switcher (Live Interactive Site vs Preview Image) */}
+            {hasLiveDemo && (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playClick();
+                      setViewMode('live');
+                    }}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-all ${
+                      viewMode === 'live'
+                        ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-glow-cyan'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Globe size={13} />
+                    <span>Live Interactive Preview</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playClick();
+                      setViewMode('image');
+                    }}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-all ${
+                      viewMode === 'image'
+                        ? 'bg-gradient-to-r from-purple-600 to-cyan-500 text-white shadow-glow-purple'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <ImageIcon size={13} />
+                    <span>Overview Cover</span>
+                  </button>
+                </div>
+
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1 underline underline-offset-4"
+                >
+                  <span>Open in full screen</span>
+                  <ExternalLink size={12} />
+                </a>
               </div>
-            </div>
+            )}
+
+            {/* Main Preview: Live Iframe or Featured Image */}
+            {viewMode === 'live' && hasLiveDemo ? (
+              <div className="rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#050510] shadow-glow-cyan">
+                {/* Browser Frame Header */}
+                <div className="px-3 py-2 bg-slate-900/90 border-b border-white/10 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                  </div>
+                  <div className="px-3 py-0.5 rounded-md bg-black/50 border border-white/10 font-mono text-[10px] text-slate-400 truncate max-w-[240px] sm:max-w-md">
+                    {project.liveUrl}
+                  </div>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-mono text-cyan-400 hover:text-white flex items-center gap-1 shrink-0"
+                  >
+                    <span>Launch</span>
+                    <ExternalLink size={11} />
+                  </a>
+                </div>
+                <div className="relative w-full h-[320px] sm:h-[420px] bg-slate-950">
+                  <iframe
+                    src={project.liveUrl}
+                    title={`${project.title} Live Preview`}
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    allow="clipboard-read; clipboard-write"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="relative rounded-2xl overflow-hidden border border-white/10 aspect-video max-h-[380px] w-full">
+                <img
+                  src={project.image || fallbackImage}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09091E] via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-purple-600/60 backdrop-blur-md text-white font-mono text-xs border border-white/20">
+                    {project.category}
+                  </span>
+                  <span className="font-mono text-xs text-cyan-300 bg-black/60 px-3 py-1 rounded-full backdrop-blur-md border border-white/10">
+                    PRODUCTION SYSTEM
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Title & Tagline */}
             <div>
@@ -162,25 +269,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                 <MagneticButton
-                  href={project.githubUrl}
+                  href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="primary"
                   className="py-2.5 px-5 sm:py-3 sm:px-6 text-xs sm:text-sm font-semibold w-full sm:w-auto"
                 >
-                  <Github size={15} />
-                  <span>View Repository</span>
+                  <ExternalLink size={15} />
+                  <span>Open Live Project</span>
                 </MagneticButton>
 
                 <MagneticButton
-                  href={project.liveUrl}
+                  href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"
                   className="py-2.5 px-5 sm:py-3 sm:px-6 text-xs sm:text-sm font-semibold w-full sm:w-auto"
                 >
-                  <ExternalLink size={15} />
-                  <span>Explore Demo</span>
+                  <Github size={15} />
+                  <span>View Repository</span>
                 </MagneticButton>
               </div>
 

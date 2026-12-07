@@ -17,15 +17,15 @@ export interface Project {
   tagline: string;
   description: string;
   longDescription: string;
-  category: 'AI & Automation' | 'Full-Stack' | 'Database & Backend';
+  category: 'AI & Automation' | 'Full-Stack' | 'Full-Stack & E-Commerce' | 'Database & Backend' | string;
   featured: boolean;
   tags: string[];
   metrics: string[];
-  image: string;
-  gallery: string[];
+  image?: string;
+  gallery?: string[];
   liveUrl: string;
-  githubUrl: string;
-  color: string;
+  githubUrl?: string;
+  color?: string;
 }
 
 export interface SkillCategory {
@@ -440,7 +440,14 @@ export const PORTFOLIO_DATA = {
         "Zero dummy data: 100% dynamic order lifecycle & instant catalog publishing",
         "Sub-second order state transitions (Pending Approval to Confirmed)"
       ],
-      liveUrl: "https://fashion-cloth-website-4x6fdqhfp-as24-5e6d.vercel.app/"
+      image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80",
+      gallery: [
+        "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"
+      ],
+      liveUrl: "https://fashion-cloth-website-4x6fdqhfp-as24-5e6d.vercel.app/",
+      githubUrl: "https://github.com/sayeedsoftd?tab=repositories",
+      color: "#F97316"
     },
 
 

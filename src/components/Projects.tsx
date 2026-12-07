@@ -71,7 +71,7 @@ function ProjectCard({
         {/* Card Image Banner */}
         <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
           <img
-            src={project.image}
+            src={project.image || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"}
             alt={project.title}
             className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700 filter brightness-90 group-hover:brightness-100"
           />
@@ -82,7 +82,12 @@ function ProjectCard({
             <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-xs font-mono text-purple-300 border border-purple-500/30">
               {project.category}
             </span>
-            {project.featured && (
+            {project.liveUrl && !project.liveUrl.includes('github.com') ? (
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/85 backdrop-blur-md text-[11px] font-mono text-emerald-300 border border-emerald-500/40">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                LIVE APP
+              </span>
+            ) : project.featured && (
               <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-950/80 backdrop-blur-md text-[11px] font-mono text-cyan-300 border border-cyan-500/40">
                 <Sparkles size={11} className="text-cyan-400" />
                 FEATURED
@@ -90,10 +95,21 @@ function ProjectCard({
             )}
           </div>
 
-          {/* Hover Overlay Arrow Button */}
-          <div className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-cyan-400 group-hover:text-black group-hover:rotate-45 transition-all duration-300 shadow-lg">
+          {/* Direct Live Link Arrow Button */}
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.stopPropagation();
+              soundManager.playClick();
+            }}
+            title="Open Live Project"
+            aria-label={`Open ${project.title} live`}
+            className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-cyan-400 hover:text-black hover:rotate-45 transition-all duration-300 shadow-lg z-20"
+          >
             <ArrowUpRight size={20} />
-          </div>
+          </a>
         </div>
 
         {/* Card Body */}
@@ -107,7 +123,7 @@ function ProjectCard({
             </p>
           </div>
 
-          <div>
+          <div className="space-y-3">
             {/* Tech Tags */}
             <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
               {project.tags.slice(0, 4).map((tag) => (
@@ -123,6 +139,28 @@ function ProjectCard({
                   +{project.tags.length - 4}
                 </span>
               )}
+            </div>
+
+            {/* Direct Live Link & Blueprint Details Actions */}
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  soundManager.playClick();
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-600/30 to-cyan-500/30 hover:from-purple-600 hover:to-cyan-500 border border-cyan-500/30 text-xs font-mono font-semibold text-cyan-300 hover:text-white transition-all"
+              >
+                <ExternalLink size={12} />
+                <span>Live Preview</span>
+              </a>
+
+              <span className="text-[11px] font-mono text-slate-400 group-hover:text-purple-300 transition-colors flex items-center gap-1">
+                <span>View Details</span>
+                <ArrowUpRight size={12} />
+              </span>
             </div>
           </div>
         </div>
@@ -145,7 +183,11 @@ export default function Projects({
   const filteredProjects =
     selectedCategory === 'All'
       ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      : projects.filter(
+          (p) =>
+            p.category === selectedCategory ||
+            (selectedCategory === 'Full-Stack' && p.category.toLowerCase().includes('full-stack'))
+        );
 
   return (
     <section id="projects" className="py-24 sm:py-32 relative bg-[#050510] px-4 sm:px-6 lg:px-8 border-t border-white/5">
