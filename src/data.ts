@@ -420,10 +420,31 @@ export const PORTFOLIO_DATA = {
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
         "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80"
       ],
-      liveUrl: "https://github.com/sayeedsoftd?tab=repositories",
+      liveUrl: "https://ai-content-generatorv31-q4cnul0me-as24-5e6d.vercel.app/",
       githubUrl: "https://github.com/sayeedsoftd?tab=repositories",
       color: "#22D3EE"
     },
+
+    {
+      id: "store-atelier-ecommerce",
+      title: "STORE Atelier — Luxury Fashion & Manual Payment E-Commerce",
+      tagline: "High-End Streetwear Boutique with Granular Admin Orchestration",
+      description: "A luxury dark-mode fashion e-commerce ecosystem featuring dynamic product publishing, an interactive lookbook, and a secure manual payment verification gateway.",
+      longDescription: "STORE Atelier is an end-to-end luxury streetwear e-commerce platform built with an aesthetic dark-slate interface and electric orange accents. Customers browse high-end outerwear, customize sizes, manage bag items, and complete checkouts via regional manual payment pipelines (bKash, Nagad, Bank Transfer) with real-time TrxID tracking. The platform includes a dedicated Atelier Control Center admin portal featuring live order management, transaction verification/approval workflows, permanent order purging, and dynamic catalog publishing synced instantly to the storefront.",
+      category: "Full-Stack & E-Commerce",
+      featured: true,
+      tags: ["React", "Tailwind CSS", "JavaScript", "Context API", "Vercel", "Lucide Icons"],
+      metrics: [
+        "100% manual payment verification accuracy for bKash/Nagad/Bank transfers",
+        "Real-time dual-role state sync between Admin Portal and Live Storefront",
+        "Zero dummy data: 100% dynamic order lifecycle & instant catalog publishing",
+        "Sub-second order state transitions (Pending Approval to Confirmed)"
+      ],
+      liveUrl: "https://fashion-cloth-website-4x6fdqhfp-as24-5e6d.vercel.app/"
+    },
+
+
+
     {
       id: "nexus-pulse",
       title: "NexusPulse — Real-Time IoT & Telemetry Dashboard",
