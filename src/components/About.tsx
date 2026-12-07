@@ -85,7 +85,7 @@ function TiltPhotoCard({ photo, alt }: { photo: string; alt: string }) {
         <img
           src={photo}
           alt={alt}
-          className="w-full h-full object-cover object-center filter contrast-110 saturate-105 group-hover:scale-105 transition-transform duration-700"
+          className="w-full h-full object-cover object-top filter contrast-110 saturate-105 group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050510] via-transparent to-transparent opacity-70" />
         

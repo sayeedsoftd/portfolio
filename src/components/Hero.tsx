@@ -230,7 +230,7 @@ export default function Hero() {
                   <img
                     src={personal.profilePhoto}
                     alt={personal.profilePhotoAlt}
-                    className="w-full h-full object-cover object-center filter contrast-105 brightness-95 group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top filter contrast-105 brightness-95 group-hover:scale-105 transition-transform duration-500"
                     loading="eager"
                   />
                   {/* Subtle inner holographic vignette */}
