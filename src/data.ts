@@ -453,6 +453,63 @@ export const PORTFOLIO_DATA = {
 
 
     {
+      id: "wedly",
+      title: "WEDLY — Digital Wedding Invitation Maker",
+      tagline: "Create Your Beautiful Wedding Story",
+      description:
+        "A modern digital wedding invitation platform that allows users to create, customize, and share beautiful personalized wedding invitations. Features an advanced invitation editor, customizable templates, PDF and image imports, photo galleries, RSVP management, and digital invitation sharing.",
+
+      longDescription:
+        "WEDLY is a full-stack digital wedding invitation maker designed to make professional wedding invitation creation accessible to everyone. Users can choose from elegant wedding templates, customize names, dates, text, fonts, colors, images, and layouts using an interactive invitation editor. The platform features an advanced multi-page editor, support for uploading up to four gallery photos, PDF and image-based template imports, and customizable design elements. Administrators can create templates from scratch or upload their own PDF and image designs, configure editable and locked elements, and publish templates for users. Additional features include unique public invitation links, RSVP management, guest wishes, and high-quality PDF, PNG, and JPG exports. WEDLY is completely free for all users.",
+
+      category: "Web Application",
+      featured: true,
+
+      tags: [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "MySQL",
+        "SQLAlchemy",
+        "JWT Authentication",
+        "Google OAuth",
+        "Cloudinary",
+        "Framer Motion"
+      ],
+
+      metrics: [
+        "Interactive multi-page wedding invitation editor",
+        "Custom PDF and image template upload system",
+        "Up to 4 personal gallery photos per invitation",
+        "PDF, PNG, and JPG invitation export",
+        "Real-time invitation preview and customization",
+        "Unique public invitation sharing links",
+        "RSVP and guest management system",
+        "100% free platform with no premium restrictions"
+      ],
+
+      image:
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+
+      gallery: [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80"
+      ],
+
+      liveUrl: "https://wedly-frontend-three.vercel.app/",
+
+
+
+      color: "#782B3A"
+    },
+
+
+
+
+    {
       id: "nexus-pulse",
       title: "NexusPulse — Real-Time IoT & Telemetry Dashboard",
       tagline: "High-Throughput Operational Intelligence Platform",
