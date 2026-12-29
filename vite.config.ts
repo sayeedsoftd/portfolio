@@ -19,6 +19,7 @@ export default defineConfig({
     port: 5173,
     host: true,
     watch: {
+      ignored: ['**/public/analytics/**'],
       awaitWriteFinish: {
         stabilityThreshold: 250,
         pollInterval: 100,

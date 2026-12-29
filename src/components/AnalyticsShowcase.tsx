@@ -262,20 +262,20 @@ export default function AnalyticsShowcase() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.4 }}
-      className="mt-14 p-6 sm:p-8 rounded-3xl glass-panel border border-cyan-500/25 bg-gradient-to-br from-purple-950/20 via-[#07071A]/90 to-cyan-950/20 relative overflow-hidden"
+      className="mt-4 p-6 sm:p-8 rounded-3xl glass-panel border border-cyan-500/25 bg-gradient-to-br from-purple-950/20 via-[#07071A]/90 to-cyan-950/20 relative overflow-hidden"
     >
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
         <div>
           <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-1.5">
             <BarChart3 size={15} className="text-purple-400" />
-            <span>// ANALYTICS & AUTOMATION GALLERY</span>
+            <span>// AI WORKFLOWS & ANALYTICS GALLERY</span>
           </div>
           <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
-            Analytics Project <span className="gradient-text">Screenshots</span>
+            AI Automation & Analytics <span className="gradient-text">Showcase</span>
           </h3>
           <p className="text-slate-400 text-xs sm:text-sm mt-1">
-            Interactive dashboards, data pipelines, and real-world analytics results. Click any image to inspect full screen.
+            Live n8n AI Agent pipelines, automated chatbots, and data workflows. Click any screenshot to inspect full screen.
           </p>
         </div>
 

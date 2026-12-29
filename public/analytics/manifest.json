@@ -1,38 +1,56 @@
 [
   {
-    "id": "ana-02316a39",
-    "title": "Screenshot 2026 12 28 162335",
-    "caption": "AI & Data Analytics project screenshot",
-    "tag": "Analytics Dashboard",
-    "imageUrl": "/analytics/screenshot-2026-12-28-162335-ana-02316a39.png",
-    "filename": "screenshot-2026-12-28-162335-ana-02316a39.png",
-    "createdAt": "2026-12-29T13:59:35.147878Z"
+    "id": "n8n-ai-faq-chatbot",
+    "title": "AI FAQ Chatbot — Sheet-Grounded Support Agent",
+    "caption": "n8n autonomous chatbot reading live knowledge rows from Google Sheets, filtering queries, using OpenAI Chat Model + Simple Memory, and branching chat replies.",
+    "tag": "n8n AI Agent",
+    "imageUrl": "/analytics/n8n-ai-faq-chatbot.png",
+    "filename": "n8n-ai-faq-chatbot.png",
+    "createdAt": "2026-12-29T14:12:00Z"
   },
   {
-    "id": "ana-d8e9f531",
-    "title": "Screenshot 2026 12 28 161807",
-    "caption": "AI & Data Analytics project screenshot",
-    "tag": "Analytics Dashboard",
-    "imageUrl": "/analytics/screenshot-2026-12-28-161807-ana-d8e9f531.png",
-    "filename": "screenshot-2026-12-28-161807-ana-d8e9f531.png",
-    "createdAt": "2026-12-29T13:59:13.455065Z"
+    "id": "n8n-ai-personal-assistant",
+    "title": "AI Personal Assistant — Smart Intent Router",
+    "caption": "Rule-based Switch routing with real-time Date & Time enrichment connected to an OpenAI Agent with contextual memory.",
+    "tag": "n8n AI Workflow",
+    "imageUrl": "/analytics/n8n-ai-personal-assistant.png",
+    "filename": "n8n-ai-personal-assistant.png",
+    "createdAt": "2026-12-29T14:12:00Z"
   },
   {
-    "id": "ana-530a744a",
-    "title": "Screenshot 2026 12 28 161734",
-    "caption": "AI & Data Analytics project screenshot",
-    "tag": "Analytics Dashboard",
-    "imageUrl": "/analytics/screenshot-2026-12-28-161734-ana-530a744a.png",
-    "filename": "screenshot-2026-12-28-161734-ana-530a744a.png",
-    "createdAt": "2026-12-29T13:58:39.288981Z"
+    "id": "n8n-ai-ecommerce-assistant",
+    "title": "AI E-Commerce Shopping Assistant",
+    "caption": "End-to-end automated shopping assistant reading product sheets, extracting structured customer order info via LLM, and appending verified orders to Google Sheets.",
+    "tag": "E-Commerce AI",
+    "imageUrl": "/analytics/n8n-ai-ecommerce-assistant.png",
+    "filename": "n8n-ai-ecommerce-assistant.png",
+    "createdAt": "2026-12-29T14:12:00Z"
   },
   {
-    "id": "ana-8cd63271",
-    "title": "Screenshot 2026 12 28 161702",
-    "caption": "AI & Data Analytics project screenshot",
-    "tag": "Analytics Dashboard",
-    "imageUrl": "/analytics/screenshot-2026-12-28-161702-ana-8cd63271.png",
-    "filename": "screenshot-2026-12-28-161702-ana-8cd63271.png",
-    "createdAt": "2026-12-29T13:55:41.592424Z"
+    "id": "n8n-lead-capture-gmail-agent",
+    "title": "Automated Lead Capture & Gmail Dispatch Agent",
+    "caption": "Multi-step AI agent pipeline with Information Extractor, conditional routing, Google Sheets CRM upsert, and automated Gmail email dispatch.",
+    "tag": "CRM & Email AI",
+    "imageUrl": "/analytics/n8n-lead-capture-gmail-agent.png",
+    "filename": "n8n-lead-capture-gmail-agent.png",
+    "createdAt": "2026-12-29T14:12:00Z"
+  },
+  {
+    "id": "n8n-conversational-ai-agent",
+    "title": "Conversational AI Agent Core Architecture",
+    "caption": "Streamlined chat-triggered OpenAI Agent architecture with persistent Simple Memory and bidirectional response delivery.",
+    "tag": "AI Agent Core",
+    "imageUrl": "/analytics/n8n-conversational-ai-agent.png",
+    "filename": "n8n-conversational-ai-agent.png",
+    "createdAt": "2026-12-29T14:12:00Z"
+  },
+  {
+    "id": "n8n-live-chat-ai-agent",
+    "title": "Interactive Live-Chat AI Assistant",
+    "caption": "Real-time embedded chat interface powered by an OpenAI conversational model and session memory for instant user support.",
+    "tag": "Live Chat AI",
+    "imageUrl": "/analytics/n8n-live-chat-ai-agent.png",
+    "filename": "n8n-live-chat-ai-agent.png",
+    "createdAt": "2026-12-29T14:12:00Z"
   }
 ]
