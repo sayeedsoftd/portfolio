@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA, Project } from '../data';
 import ProjectModal from './ProjectModal';
+import AnalyticsShowcase from './AnalyticsShowcase';
 import { soundManager } from '../utils/sound';
 import { 
   Sparkles, ExternalLink, Github, ArrowUpRight, 
@@ -240,6 +241,15 @@ export default function Projects({
             })}
           </div>
         </div>
+
+        {/* AI & Automation Analytics Screenshots Showcase (Shown when AI & Automation is clicked) */}
+        <AnimatePresence>
+          {selectedCategory === 'AI & Automation' && (
+            <div className="mb-12">
+              <AnalyticsShowcase />
+            </div>
+          )}
+        </AnimatePresence>
 
         {/* Grid of Projects (Each project shown cleanly once) */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">

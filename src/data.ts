@@ -28,6 +28,15 @@ export interface Project {
   color?: string;
 }
 
+export interface AnalyticsScreenshot {
+  id: string;
+  title: string;
+  caption: string;
+  tag: string;
+  imageUrl: string;
+  createdAt?: string;
+}
+
 export interface SkillCategory {
   category: string;
   iconName: string;
@@ -721,5 +730,11 @@ export const PORTFOLIO_DATA = {
     designedBy: "Designed & Developed by Abu Sayeed",
     builtWith: "React • FastAPI • Vite • Tailwind • Three.js • Framer Motion",
     copyrightYear: new Date().getFullYear()
-  }
+  },
+
+  // -----------------------------------------------------------------------
+  // 11. AI & ANALYTICS SCREENSHOT SHOWCASE (Optional manual entries)
+  // Uploaded screenshots via UI are stored in public/analytics/manifest.json
+  // -----------------------------------------------------------------------
+  analyticsScreenshots: [] as AnalyticsScreenshot[]
 };
