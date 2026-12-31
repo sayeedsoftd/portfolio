@@ -1,5 +1,23 @@
 [
   {
+    "id": "n8n-gmail-automation",
+    "title": "Gmail Automation — Dual AI Agent Email Responder",
+    "caption": "n8n automated inbox pipeline triggered by incoming Gmail messages, looping through emails with dual OpenAI-powered AI Agents to analyze, reply, and mark messages as read.",
+    "tag": "Gmail AI Agent",
+    "imageUrl": "/analytics/n8n-gmail-automation.png",
+    "filename": "n8n-gmail-automation.png",
+    "createdAt": "2026-12-31T06:25:00Z"
+  },
+  {
+    "id": "n8n-automated-cold-email",
+    "title": "Automated Cold Email — Daily AI Outreach Pipeline",
+    "caption": "Scheduled daily outreach workflow reading leads from Google Sheets, filtering unsent and duplicate contacts (capped at 20/day), generating emails via OpenAI with structured output parsing, sending via Gmail with sent/failed tracking, and pacing delivery with Wait intervals.",
+    "tag": "Cold Email AI",
+    "imageUrl": "/analytics/n8n-automated-cold-email.jpg",
+    "filename": "n8n-automated-cold-email.jpg",
+    "createdAt": "2026-12-31T06:25:00Z"
+  },
+  {
     "id": "n8n-ai-faq-chatbot",
     "title": "AI FAQ Chatbot — Sheet-Grounded Support Agent",
     "caption": "n8n autonomous chatbot reading live knowledge rows from Google Sheets, filtering queries, using OpenAI Chat Model + Simple Memory, and branching chat replies.",
